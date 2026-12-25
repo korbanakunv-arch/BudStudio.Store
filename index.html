@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="icon.png">
+<title>BudStudio Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Black+Ops+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--card:#111216;--ink:#f4f4f6;--mut:#a5a5b0;--line:#2b2d39;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--ink);font:500 16px/1.5 Fredoka,system-ui,sans-serif}
+main,header{max-width:760px;margin:auto;padding:0 16px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:12px}
+header img{width:min(240px,65%)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav{display:flex;width:100%;margin-top:8px;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;border-bottom:4px solid transparent;font-size:1.4rem;font-weight:700;padding:12px}
+nav button[aria-selected="true"]{border-color:currentColor}
+nav button[aria-selected="false"]{opacity:.5}
+[data-tab="busana"]{color:#ff2b45;text-shadow:0 0 8px #ff0026}
+[data-tab="bob"]{color:#35b8ff;text-shadow:0 0 8px #006eff}
+.btn{display:inline-block;background:#ffe83a;color:#111;border:0;border-radius:6px;padding:8px 16px;margin-bottom:4px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #9c8d10}
+.btn.alt{background:#2b2d39;color:var(--ink);box-shadow:0 4px 0 #15161d}
+.btn:active{transform:translateY(4px);box-shadow:none}
+form{background:var(--card);border-radius:8px;padding:16px;margin:16px 0;display:grid;gap:12px}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:#000;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;padding-block:16px 32px}
+article{background:var(--card);border-radius:8px;overflow:hidden}
+article img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+article div{padding:12px}
+h2{font-size:1.2rem;margin:0}
+article strong{color:#ffe83a;font-size:1.1rem}
+article p{margin:4px 0 12px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
+#status,small{color:var(--mut)}
+#login{position:fixed;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);left:0;right:0;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom;text-align:center}
+#panggung{flex:none;width:100%;max-width:520px;display:flex;flex-direction:column;justify-content:space-between}
+.isi{padding:0 24px}
+.kabel{display:block;width:100%;height:auto}
+.kabel.bawah{transform:rotate(180deg)}
+.arus{display:none;stroke:#fff;stroke-width:2;stroke-dasharray:4 96}
+#login img{width:100%;display:block}
+#enter{display:block;width:100%;margin-top:16px;padding:0;background:none;border:0;color:var(--ink)}
+#enter strong{display:block;font-size:2rem}
+#enter span{display:inline-block;margin-top:12px;padding:12px 32px;border-radius:10px;background:#0a6cff;font-size:1.3rem;font-weight:700;box-shadow:0 6px 0 #063c91}
+#enter:active span{transform:translateY(6px);box-shadow:none}
+#load{min-height:80vh;display:grid;place-content:center;justify-items:center;gap:24px}
+.panel{position:relative;width:150px;padding:12px;background:#2b2d39;border:4px solid #1c1d25}
+.screen{display:grid;gap:8px;padding:8px;background:#06270c;border:4px solid #5c636e}
+.screen i{height:5px;background:#7db791;transform-origin:left}
+.screen i:nth-child(2){width:87%}.screen i:nth-child(3){width:73%}
+.lamps{display:flex;gap:4px;margin-top:10px}
+.lamps b{width:24px;height:30px;background:#c13a38;border:4px solid #4a1c24}
+.lamps b:nth-child(2){background:#d8cf62;border-color:#3f3d10}
+.lamps b:nth-child(3){background:#3ee07a;border-color:#12461f}
+.panel img{position:absolute;width:84px;right:-28px;bottom:-20px}
+@media (prefers-reduced-motion:no-preference){
+@keyframes ketik{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+@keyframes nyala{0%,35%{filter:brightness(.25)}45%,100%{filter:none}}
+@keyframes lompat{0%,55%,85%,100%{transform:none}70%{transform:translateY(-14px)}}
+@keyframes arus{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.arus{display:inline;animation:arus 2.4s linear infinite}
+@keyframes masuk{from{opacity:0}}
+.screen i{animation:ketik 1.4s steps(8) infinite both}
+.lamps b{animation:nyala 1.4s infinite both}
+.screen i:nth-child(2),.lamps b:nth-child(2){animation-delay:.12s}
+.screen i:nth-child(3),.lamps b:nth-child(3){animation-delay:.24s}
+.screen i:nth-child(4){animation-delay:.36s}
+.panel img{animation:lompat 1.4s infinite}
+#login,#app,#form{animation:masuk .3s ease}
+.btn,#enter span{transition:transform .1s,box-shadow .1s}
+}
+.poster{display:flex;justify-content:center;gap:32px;padding:0 10px;margin-top:0}
+.gantung{position:relative;width:40%;max-width:150px;padding-top:40px;transform-origin:50% 0}
+.gantung i{position:absolute;top:-28px;left:24%;width:4px;height:60px;background:#8b8d96}
+.gantung i+i{left:auto;right:24%}
+.plat{position:relative;margin:0;padding:22px 14px;border:6px solid #2e3035;color:#fff;text-shadow:2px 2px 0 #17181b;font:400 1.15rem/1.35 'Black Ops One',Fredoka,sans-serif;background:url(pixel.png) 0 0/96px 96px;image-rendering:pixelated;box-shadow:inset 6px 6px 0 #ffffff33,inset -6px -6px 0 #00000059}
+.gantung .plat{display:grid;place-items:center;min-height:100px;padding:16px 8px;font-size:.95rem}
+.miring .plat{transform:skewY(-16deg)}
+.miring i{height:86px}
+.miring i+i{height:66px}
+.kanan .plat{transform:skewY(16deg)}
+.kanan i{height:66px}
+.kanan i+i{height:86px}
+.taruh{width:68%;max-width:270px;margin:24px auto -3%;padding:14px 12px;font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){
+.gantung{--tunda:.3s;animation:turun .7s var(--tunda) cubic-bezier(.3,1.3,.5,1) both,layang 7s calc(var(--tunda) + .7s) ease-in-out infinite}
+.gantung+.gantung{--tunda:.9s}
+.taruh{animation:turun .7s 1.5s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes layang{0%,50%,100%{transform:none}25%{transform:translateY(5px) rotate(2deg)}75%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes turun{from{opacity:0;transform:translateY(-700px)}}
+}
+.merek{margin:18px 0 8px;color:var(--mut);font-size:.95rem}
+#admmsg{display:block}
+.hal{max-width:560px;margin:auto;padding:16px}
+a{color:#35b8ff}a.btn{color:#111}
+select{font:inherit;padding:10px;background:#000;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.stat{display:flex;gap:8px}.stat .plat{flex:1;text-align:center;font-size:.9rem;padding:12px 4px}.stat b{display:block;font-size:2rem}
+.baris{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.baris img{width:52px;height:52px;object-fit:cover}
+.baris span{flex:1;min-width:0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="login">
+<div id="panggung">
+<svg class="kabel" viewBox="0 0 400 160" fill="none" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M40 0V112H150" stroke="#e5383b"/><path d="M52 0V100H150" stroke="#ffe83a"/><path d="M64 0V88H150" stroke="#3ee07a"/><path d="M336 0V40H270" stroke="#1d86ff"/><path d="M348 0V52H270" stroke="#8b8d96"/><path d="M360 0V64H270" stroke="#e5383b"/><path d="M238 76V94H206" stroke="#ffe83a"/><path d="M250 76V106H206" stroke="#1d86ff"/><path d="M170 124V146H400" stroke="#3ee07a"/><path d="M182 124V134H400" stroke="#e5383b"/><path d="M112 24V0" stroke="#8b8d96"/><path d="M128 24V0" stroke="#1d86ff"/><path d="M140 40H226" stroke="#3ee07a"/><path class="arus" pathLength="100" d="M40 0V112H150" style="animation-delay:-0.0s"/><path class="arus" pathLength="100" d="M52 0V100H150" style="animation-delay:-1.4s"/><path class="arus" pathLength="100" d="M64 0V88H150" style="animation-delay:-0.4s"/><path class="arus" pathLength="100" d="M336 0V40H270" style="animation-delay:-1.8s"/><path class="arus" pathLength="100" d="M348 0V52H270" style="animation-delay:-0.8s"/><path class="arus" pathLength="100" d="M360 0V64H270" style="animation-delay:-2.2s"/><path class="arus" pathLength="100" d="M238 76V94H206" style="animation-delay:-1.2s"/><path class="arus" pathLength="100" d="M250 76V106H206" style="animation-delay:-0.2s"/><path class="arus" pathLength="100" d="M170 124V146H400" style="animation-delay:-1.6s"/><path class="arus" pathLength="100" d="M182 124V134H400" style="animation-delay:-0.6s"/><path class="arus" pathLength="100" d="M112 24V0" style="animation-delay:-2.0s"/><path class="arus" pathLength="100" d="M128 24V0" style="animation-delay:-1.0s"/><path class="arus" pathLength="100" d="M140 40H226" style="animation-delay:-0.0s"/><rect x="150" y="76" width="56" height="48" rx="3" fill="#2b2d39" stroke="#5c636e" stroke-width="3"/><rect x="158" y="84" width="40" height="32" fill="#06270c"/><rect x="163" y="90" width="30" height="3" fill="#7db791"/><rect x="163" y="98" width="22" height="3" fill="#7db791"/><rect x="163" y="106" width="26" height="3" fill="#7db791"/><rect x="226" y="28" width="44" height="48" rx="3" fill="#2b2d39" stroke="#5c636e" stroke-width="3"/><rect x="232" y="44" width="8" height="16" fill="#e5383b"/><rect x="244" y="44" width="8" height="16" fill="#ffe83a"/><rect x="256" y="44" width="8" height="16" fill="#3ee07a"/><rect x="100" y="24" width="40" height="32" rx="3" fill="#2b2d39" stroke="#5c636e" stroke-width="3"/><rect x="112" y="32" width="16" height="16" fill="#ffe83a"/></svg>
+<div class="poster">
+<div class="gantung miring"><i></i><i></i><p class="plat">Harga murah bro, chat aja</p></div>
+<div class="gantung miring kanan"><i></i><i></i><p class="plat">murah bukan berarti murahan</p></div>
+</div>
+<div class="isi">
+<img src="logo.jpg" alt="BudStudio, Game &amp; More">
+<button type="button" id="enter"><strong>Mau beli?</strong> <span>Silahkan masuk</span></button>
+<p class="merek">©BudStudio-Store</p>
+<button type="button" class="btn alt" id="adm">ADMIN Login</button>
+<small id="admmsg" role="alert"></small>
+</div>
+<div>
+<p class="plat taruh">kualitas bukan pilihan. Kualitas adalah setandar kami</p>
+<svg class="kabel bawah" viewBox="0 0 400 160" fill="none" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M40 0V112H150" stroke="#e5383b"/><path d="M52 0V100H150" stroke="#ffe83a"/><path d="M64 0V88H150" stroke="#3ee07a"/><path d="M336 0V40H270" stroke="#1d86ff"/><path d="M348 0V52H270" stroke="#8b8d96"/><path d="M360 0V64H270" stroke="#e5383b"/><path d="M238 76V94H206" stroke="#ffe83a"/><path d="M250 76V106H206" stroke="#1d86ff"/><path d="M170 124V146H400" stroke="#3ee07a"/><path d="M182 124V134H400" stroke="#e5383b"/><path d="M112 24V0" stroke="#8b8d96"/><path d="M128 24V0" stroke="#1d86ff"/><path d="M140 40H226" stroke="#3ee07a"/><path class="arus" pathLength="100" d="M40 0V112H150" style="animation-delay:-0.0s"/><path class="arus" pathLength="100" d="M52 0V100H150" style="animation-delay:-1.4s"/><path class="arus" pathLength="100" d="M64 0V88H150" style="animation-delay:-0.4s"/><path class="arus" pathLength="100" d="M336 0V40H270" style="animation-delay:-1.8s"/><path class="arus" pathLength="100" d="M348 0V52H270" style="animation-delay:-0.8s"/><path class="arus" pathLength="100" d="M360 0V64H270" style="animation-delay:-2.2s"/><path class="arus" pathLength="100" d="M238 76V94H206" style="animation-delay:-1.2s"/><path class="arus" pathLength="100" d="M250 76V106H206" style="animation-delay:-0.2s"/><path class="arus" pathLength="100" d="M170 124V146H400" style="animation-delay:-1.6s"/><path class="arus" pathLength="100" d="M182 124V134H400" style="animation-delay:-0.6s"/><path class="arus" pathLength="100" d="M112 24V0" style="animation-delay:-2.0s"/><path class="arus" pathLength="100" d="M128 24V0" style="animation-delay:-1.0s"/><path class="arus" pathLength="100" d="M140 40H226" style="animation-delay:-0.0s"/><rect x="150" y="76" width="56" height="48" rx="3" fill="#2b2d39" stroke="#5c636e" stroke-width="3"/><rect x="158" y="84" width="40" height="32" fill="#06270c"/><rect x="163" y="90" width="30" height="3" fill="#7db791"/><rect x="163" y="98" width="22" height="3" fill="#7db791"/><rect x="163" y="106" width="26" height="3" fill="#7db791"/><rect x="226" y="28" width="44" height="48" rx="3" fill="#2b2d39" stroke="#5c636e" stroke-width="3"/><rect x="232" y="44" width="8" height="16" fill="#e5383b"/><rect x="244" y="44" width="8" height="16" fill="#ffe83a"/><rect x="256" y="44" width="8" height="16" fill="#3ee07a"/><rect x="100" y="24" width="40" height="32" rx="3" fill="#2b2d39" stroke="#5c636e" stroke-width="3"/><rect x="112" y="32" width="16" height="16" fill="#ffe83a"/></svg>
+</div>
+</div>
+</div>
+<div id="load" role="status" aria-label="Memuat" hidden>
+<div class="panel"><div class="screen"><i></i><i></i><i></i><i></i></div><div class="lamps"><b></b><b></b><b></b></div><img src="kubus.png" alt=""></div>
+<p>Membuka toko…</p>
+</div>
+<div id="undang" class="hal" hidden>
+<h2>Aktifkan admin</h2>
+<ol>
+<li>Teman: <a id="terima">terima undangan GitHub</a> dulu. Pemilik lewati.</li>
+<li><a href="https://github.com/settings/tokens/new?scopes=public_repo&description=BudStudio">Buat token GitHub</a> (classic), lalu salin.</li>
+<li>Tempel di sini. Jangan kirim token ke siapa pun.</li>
+</ol>
+<input id="tok" type="password" placeholder="Token GitHub" autocomplete="off">
+<p><button class="btn" id="aktif">Aktifkan admin</button> <button class="btn alt" id="batal">Kembali</button></p>
+<small id="umsg" role="alert"></small>
+</div>
+<div id="dash" class="hal" hidden>
+<h2>Dashboard Seller</h2>
+<div class="stat"><p class="plat"><b id="sAll">0</b>barang</p><p class="plat"><b id="sBusana">0</b>Busana</p><p class="plat"><b id="sBob">0</b>Bob</p></div>
+<p class="row"><button class="btn" id="invite">Invite</button><button class="btn alt" id="lihat">Lihat toko</button><button class="btn alt" id="lupa">Keluar admin</button></p>
+<div id="inv" hidden><input id="link" readonly><small>Link disalin. Kirim ke teman, tapi tambahkan dia dulu di <a id="kolab">Collaborators</a>.</small></div>
+<form id="fwa"><input id="wa" inputmode="tel" placeholder="Nomor WhatsApp toko"><button class="btn alt">Simpan nomor</button></form>
+<form id="fb">
+<select id="menu"><option value="busana">Busana</option><option value="bob">Bob</option></select>
+<input id="judul" placeholder="Nama barang" required>
+<input id="harga" placeholder="Harga">
+<textarea id="ket" placeholder="Keterangan" rows="2"></textarea>
+<label>Foto<input id="foto" type="file" accept="image/*"></label>
+<p class="row"><button class="btn" id="simpan">Tambah barang</button><button type="button" class="btn alt" id="urung" hidden>Batal ubah</button></p>
+</form>
+<p id="dmsg" role="status"></p>
+<div id="rak"></div>
+</div>
+<div id="app" hidden>
+<header>
+<img src="logo.jpg" alt="BudStudio">
+<button class="btn alt" id="out">Keluar</button>
+<nav role="tablist"><button role="tab" data-tab="busana">Busana</button><button role="tab" data-tab="bob">Bob</button></nav>
+</header>
+<main>
+<p id="status">Memuat isi…</p>
+<div id="list"></div>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
