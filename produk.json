@@ -1,6 +1,13 @@
 {
   "wa": "6289617346020",
   "repo": "",
-  "busana": [],
+  "busana": [
+    {
+      "judul": "Animation Player rig",
+      "harga": "25.000",
+      "keterangan": "Rig skeleton animasi, ada 7 animasi : Walk,run,crouch,aim,crouch aim, dan Pistol Aim \n\nBisa lu pake game, game ai, ANIMASI dan lain lain",
+      "foto": "foto-1798204300270.jpg"
+    }
+  ],
   "bob": []
 }
